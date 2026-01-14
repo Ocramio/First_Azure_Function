@@ -8,8 +8,8 @@ import urllib
 
 app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
 
-@app.route(route="main")
-def main(req: func.HttpRequest) -> func.HttpResponse:
+@app.route(route="data_ingest_bronze")
+def data_ingest_bronze(req: func.HttpRequest) -> func.HttpResponse:
     lg.info("Initializing the function")
 
     # Buscando variáveis de acesso no Key Vault
