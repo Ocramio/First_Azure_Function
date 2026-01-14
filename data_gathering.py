@@ -34,7 +34,7 @@ def transform_data():
     df_producao_etanol_anidro_bep_2019['source_file'] = "producao_etanol_anidro_bep_2019"
 
     # Adding column ingestion_timestamp
-    right_now = dt.datetime.now()
+    right_now = dt.datetime.now(dt.timezone.utc)
 
     df_preco_dolar_mensal['ingestion_timestamp'] = right_now
     df_preco_gasolina_mensal_2001_2012['ingestion_timestamp'] = right_now

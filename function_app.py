@@ -5,6 +5,7 @@ import logging as lg
 from data_gathering import transform_data
 from sqlalchemy import create_engine
 import urllib
+from sqlalchemy.dialects.mssql import DATETIME2
 
 app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
 
@@ -32,9 +33,13 @@ def data_ingest_bronze(req: func.HttpRequest) -> func.HttpResponse:
 
         engine = create_engine(f"mssql+pyodbc:///?odbc_connect={params}", fast_executemany=True)
         
+        dtype = {
+            "ingestion_timestamp": DATETIME2(precision=3)
+        }
+    
         lg.info("Inserting data on Azure SQL Database")
         for name_table, table in list(tables_dict.items()):
-            table.to_sql(name_table, con=engine, if_exists="replace", index= False)
+            table.to_sql(name_table, con=engine, if_exists="replace",dtype= dtype, index= False)
 
         return func.HttpResponse("Connection and tables creation successfully executed!", status_code=200)
     except Exception as e:
