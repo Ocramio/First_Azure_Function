@@ -43,13 +43,23 @@ def transform_data():
     df_producao_etanol_anidro_bep_2012_2018['ingestion_timestamp'] = right_now
     df_producao_etanol_anidro_bep_2019['ingestion_timestamp'] = right_now
 
+    # Removing duplicates
+    df_preco_dolar_mensal = df_preco_dolar_mensal.drop_duplicates()
+    df_preco_gasolina_mensal_2001_2012 = df_preco_gasolina_mensal_2001_2012.drop_duplicates(subset=["MÊS", "PRODUTO", "REGIÃO"])
+    df_preco_gasolina_mensal_2013_2019 = df_preco_gasolina_mensal_2013_2019.drop_duplicates(subset=["MÊS", "PRODUTO", "REGIÃO"])
+    df_preco_petroleo_mensal = df_preco_petroleo_mensal.drop_duplicates()
+    df_producao_etanol_anidro_bep_2012_2018 = df_producao_etanol_anidro_bep_2012_2018.drop_duplicates(subset=["PRODUTO", "UNIDADE", "ANO", "REGIAO", "ESTADO"])
+    df_producao_etanol_anidro_bep_2019 = df_producao_etanol_anidro_bep_2019.drop_duplicates(subset=["PRODUTO", "UNIDADE", "ANO", "REGIAO", "ESTADO"])
+
+
+    # Creating a dictionary of tables
     tables_dict = {
-        "bronze.preco_dolar_mensal" : df_preco_dolar_mensal, 
-        "bronze.preco_gasolina_mensal_2001_2012" : df_preco_gasolina_mensal_2001_2012, 
-        "bronze.preco_gasolina_mensal_2013_2019" : df_preco_gasolina_mensal_2013_2019, 
-        "bronze.preco_petroleo_mensal" : df_preco_petroleo_mensal, 
-        "bronze.producao_etanol_anidro_bep_2012_2018" : df_producao_etanol_anidro_bep_2012_2018, 
-        "bronze.producao_etanol_anidro_bep_2019" : df_producao_etanol_anidro_bep_2019 
+        "preco_dolar_mensal" : df_preco_dolar_mensal, 
+        "preco_gasolina_mensal_2001_2012" : df_preco_gasolina_mensal_2001_2012, 
+        "preco_gasolina_mensal_2013_2019" : df_preco_gasolina_mensal_2013_2019, 
+        "preco_petroleo_mensal" : df_preco_petroleo_mensal, 
+        "producao_etanol_anidro_bep_2012_2018" : df_producao_etanol_anidro_bep_2012_2018, 
+        "producao_etanol_anidro_bep_2019" : df_producao_etanol_anidro_bep_2019 
     }
 
     return tables_dict

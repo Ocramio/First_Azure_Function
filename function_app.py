@@ -39,7 +39,7 @@ def data_ingest_bronze(req: func.HttpRequest) -> func.HttpResponse:
     
         lg.info("Inserting data on Azure SQL Database")
         for name_table, table in list(tables_dict.items()):
-            table.to_sql(name_table, con=engine, if_exists="replace",dtype= dtype, index= False)
+            table.to_sql(name_table, con=engine, if_exists="replace",dtype= dtype, index= False, schema="bronze")
 
         return func.HttpResponse("Connection and tables creation successfully executed!", status_code=200)
     except Exception as e:
